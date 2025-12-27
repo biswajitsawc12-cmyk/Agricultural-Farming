@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerraPulse | Nurturing the Future of Farming</title>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  
+  <style>
+    :root {
+      --earth-deep: #1b5e20;
+      --leaf-green: #43a047;
+      --soft-cream: #fdfcf8;
+      --accent-gold: #fbc02d;
+    }
+
+    body { 
+      margin: 0; 
+      font-family: 'Inter', -apple-system, sans-serif; 
+      background: var(--soft-cream); 
+      color: #2c3e50; 
+      line-height: 1.6;
+    }
+
+    header { 
+      background: linear-gradient(135deg, var(--earth-deep), #2e7d32); 
+      color: white; 
+      padding: 60px 20px; 
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    header h1 { font-size: 2.8em; margin: 0; letter-spacing: -1px; }
+    header p { opacity: 0.9; font-size: 1.1em; margin-top: 10px; }
+
+    nav { 
+      background: rgba(255, 255, 255, 0.9); 
+      backdrop-filter: blur(10px);
+      padding: 15px; 
+      position: sticky; 
+      top: 0; 
+      z-index: 1000;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    nav a { 
+      color: var(--earth-deep); 
+      margin: 0 20px; 
+      text-decoration: none; 
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--leaf-green); }
+
+    .hero { 
+      padding: 100px 20px; 
+      text-align: center; 
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: white; 
+    }
+
+    .hero h2 { font-size: 2.5em; max-width: 800px; margin: 0 auto 30px; }
+
+    .btn-primary { 
+      background: var(--accent-gold); 
+      color: #333; 
+      border: none; 
+      padding: 18px 40px; 
+      font-size: 1.1em; 
+      font-weight: bold;
+      border-radius: 50px; 
+      cursor: pointer; 
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    section { max-width: 1100px; margin: auto; padding: 80px 20px; }
+    
+    .card-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+      gap: 25px; 
+    }
+
+    .feature-card { 
+      background: white; 
+      border-radius: 16px; 
+      padding: 30px; 
+      text-align: center; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border: 1px solid #f0f0f0;
+    }
+
+    .feature-card h3 { color: var(--earth-deep); margin-top: 0; }
+
+    .dashboard-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    canvas { margin-bottom: 40px; }
+
+    #farmMap { height: 450px; border-radius: 15px; overflow: hidden; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+    footer { background: var(--earth-deep); color: #a5d6a7; padding: 40px; text-align: center; margin-top: 60px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TerraPulse</h1>
+    <p>Honoring the land, empowering the hands that feed us.</p>
+  </header>
+
+  <nav>
+    <a href="#about">Our Story</a>
+    <a href="#features">Technology</a>
+    <a href="#dashboard">Your Land</a>
+    <a href="#contact">Join Us</a>
+  </nav>
+  
+  <section class="hero">
+    <h2>Data should feel like soil—natural, rich, and full of potential.</h2>
+    <button class="btn-primary" onclick="alert('Starting your journey...')">View My Fields</button>
+  </section>
+  
+  <section id="about">
+    <div style="text-align: center; max-width: 700px; margin: auto;">
+      <h2 style="color: var(--earth-deep);">Farming is a conversation with nature.</h2>
+      <p>We created TerraPulse to help you listen. By combining generations of farming wisdom with modern precision technology, we help you make decisions that protect both your harvest and our planet.</p>
+    </div>
+  </section>
+  
+  <section id="features" class="card-grid">
+    <div class="feature-card">
+      <h3>Thirsty Plants?</h3>
+      <p>Precision irrigation that gives your soil exactly what it needs, and nothing it doesn't.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Soil Health</h3>
+      <p>Deep insights into your land's biology. Because healthy soil creates healthy communities.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Harvest Forecast</h3>
+      <p>Predict your yields with confidence using our gentle, AI-guided seasonal modeling.</p>
+    </div>
+  </section>
+  
+  <section id="dashboard" class="dashboard-box">
+    <h2 style="text-align: center;">Field Overview</h2>
+    <div style="text-align: center; margin-bottom: 30px;">
+      <p>Drop your `.csv` log here to visualize your progress.</p>
+      <input type="file" id="fileInput" accept=".csv">
+    </div>
+    <canvas id="yieldChart"></canvas>
+    <canvas id="soilChart"></canvas>
+    <div id="farmMap"></div>
+  </section>
+
+  <footer>
+    <p>Built with ❤️ for the farming community.</p>
+    <p style="font-size: 0.8em;">© 2025 TerraPulse Initiative</p>
+  </footer>
+
+  <script>
+    // Yield Chart Setup
+    const yieldCtx = document.getElementById('yieldChart').getContext('2d');
+    const yieldChart = new Chart(yieldCtx, {
+      type: 'line',
+      data: {
+        labels: ['2020','2021','2022','2023','2024'],
+        datasets: [{
+          label: 'Yield Progress (tons)',
+          data: [120, 135, 150, 160, 175],
+          borderColor: '#43a047',
+          tension: 0.4, // Smooth lines look more "natural"
+          pointBackgroundColor: '#fbc02d',
+          fill: false
+        }]
+      }
+    });
+
+    // Soil Health Setup
+    const soilCtx = document.getElementById('soilChart').getContext('2d');
+    const soilChart = new Chart(soilCtx, {
+      type: 'bar',
+      data: {
+        labels: ['North','South','East','West','Central'],
+        datasets: [{
+          label: 'Soil Health Index',
+          data: [82, 76, 88, 70, 85],
+          backgroundColor: 'rgba(67, 160, 71, 0.7)',
+          borderRadius: 8
+        }]
+      }
+    });
+
+    // Map Setup
+    const map = L.map('farmMap').setView([22.9734, 78.6569], 5);
+    L.tileLayer('https://{s}.tile.thunderforest.com/outdoors/{z}/{x}/{y}.png?apikey=YOUR_KEY', {
+       // Using a softer 'Outdoors' style tile is better for farming apps
+       attribution: 'Map data © OpenStreetMap'
+    }).addTo(map);
+
+    const farmsLayer = L.layerGroup().addTo(map);
+    const farms = [
+      { name: "North Field", coords: [28.7041, 77.1025], soil: 82 },
+      { name: "South Field", coords: [12.9716, 77.5946], soil: 76 }
+    ];
+
+    farms.forEach(farm => {
+      L.marker(farm.coords).addTo(farmsLayer)
+        .bindPopup(`<b>${farm.name}</b><br>Health Index: ${farm.soil}%`);
+    });
+
+    // Handle CSV (Basic)
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        alert("Data received. We're processing your field insights!");
+        // CSV logic from your original code goes here...
+      };
+      reader.readAsText(e.target.files[0]);
+    });
+  </script>
+</body>
+</html>
